@@ -22,11 +22,11 @@ namespace ConsoleApp19
         {
             if (cost <= 100)
             {
-                Console.WriteLine($"Зритель-спонсор оплатил посылку «{item}» за {cost} монет.");
+                Console.WriteLine("Зритель-спонсор оплатил посылку: " + item + " (" + cost + " монет).");
             }
             else if (_nextHandler != null)
             {
-                Console.WriteLine($"Зрителю дорого ({cost} монет) -> передаёт запрос ментору.");
+                Console.WriteLine("Зрителю дорого -> передаёт запрос ментору.");
                 _nextHandler.HandleRequest(item, cost);
             }
         }
@@ -37,11 +37,11 @@ namespace ConsoleApp19
         {
             if (cost <= 500)
             {
-                Console.WriteLine($"Ментор Хеймитч собрал деньги и отправил «{item}» за {cost} монет.");
+                Console.WriteLine("Ментор Хеймитч собрал деньги и отправил: " + item + " (" + cost + " монет).");
             }
             else if (_nextHandler != null)
             {
-                Console.WriteLine($"Ментору не хватает бюджета ({cost} монет) -> передаёт запрос элите Капитолия.");
+                Console.WriteLine("Ментору не хватает бюджета -> передаёт запрос элите Капитолия.");
                 _nextHandler.HandleRequest(item, cost);
             }
         }
@@ -50,7 +50,7 @@ namespace ConsoleApp19
     {
         public override void HandleRequest(string item, int cost)
         {
-            Console.WriteLine($"Богатая элита Капитолия оплатила эксклюзив: «{item}» за {cost} монет.");
+            Console.WriteLine("Богатая элита Капитолия оплатила эксклюзив: " + item + " за " + cost + " монет.");
         }
     }
 }
