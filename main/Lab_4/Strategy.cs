@@ -8,46 +8,57 @@ namespace ConsoleApp19
 {
     interface ISurvivalStrategy
     {
-        void Act(string tributeName);
+        void Act(string name);
     }
+
     class HideStrategy : ISurvivalStrategy
     {
-        public void Act(string tributeName)
+        public void Act(string name)
         {
-            Console.WriteLine($"{tributeName} залез на дерево, прячется от других трибутов.");
+            Console.WriteLine(name + " залез на дерево и сидит тихо, чтобы его не заметили.");
         }
     }
+
     class AttackStrategy : ISurvivalStrategy
     {
-        public void Act(string tributeName)
+        public void Act(string name)
         {
-            Console.WriteLine($"{tributeName} получил лук, атакует соперников.");
+            Console.WriteLine(name + " нашел лук и решил напасть на соперников.");
         }
     }
     class SearchWaterStrategy : ISurvivalStrategy
     {
-        public void Act(string tributeName)
+        public void Act(string name)
         {
-            Console.WriteLine($"{tributeName} ищет безопасный водоем, пополняет запасы воды");
+            Console.WriteLine(name + " ищет речку или ручей, пополняет запасы.");
         }
     }
     class Tribute
     {
         public string Name;
-        private ISurvivalStrategy _strategy;
+        private ISurvivalStrategy currentStrategy;
 
-        public Tribute(string name, ISurvivalStrategy startStrategy)
+        public Tribute(string name, ISurvivalStrategy strategy)
         {
             Name = name;
-            _strategy = startStrategy;
+            currentStrategy = strategy;
         }
-        public void SetStrategy(ISurvivalStrategy newStrategy)
+
+        public void ChangeStrategy(ISurvivalStrategy nextStrategy)
         {
-            _strategy = newStrategy;
+            currentStrategy = nextStrategy;
         }
-        public void Survive()
+
+        public void DoAction()
         {
-            _strategy.Act(Name);
+            if (currentStrategy != null)
+            {
+                currentStrategy.Act(Name);
+            }
+            else
+            {
+                Console.WriteLine(Name + " пока не знает, что делать.");
+            }
         }
     }
 }
